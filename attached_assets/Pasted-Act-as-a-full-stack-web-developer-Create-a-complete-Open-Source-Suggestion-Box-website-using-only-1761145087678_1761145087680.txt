@@ -1,0 +1,35 @@
+Act as a full-stack web developer. Create a complete "Open Source Suggestion Box" website using only HTML, CSS, and vanilla JavaScript.
+
+Create three files: `index.html`, `style.css`, and `script.js`.
+
+**1. `index.html` File:**
+   - A header with the title "Student Suggestion Box".
+   - A main section containing a form. The form should have:
+     - A text input for "Suggestion Title" (max length 100).
+     - A textarea for "Suggestion Description" (max length 500).
+     - A submit button with the text "Submit Idea".
+   - A separate section with an `<h2>` that says "Latest Suggestions".
+   - A `<div>` with an id of `suggestions-container` which will be used to display the submitted suggestions.
+
+**2. `style.css` File:**
+   - Use a clean, modern, and professional design.
+   - Make the layout fully responsive for both mobile and desktop views.
+   - Style the suggestion form for a good user experience.
+   - Style the individual suggestion cards with a subtle box-shadow, padding, and margin. Each card should have a clear distinction between the title, description, and the upvote/status section.
+   - Add a simple upvote button style (e.g., a thumbs-up icon).
+
+**3. `script.js` File:**
+   - All data must be stored and retrieved from the browser's `localStorage`.
+   - On form submission:
+     - Prevent the default form submission.
+     - Validate that both the title and description are not empty.
+     - Generate a unique ID for the suggestion (e.g., using `Date.now()`).
+     - Create a suggestion object: `{ id, title, description, upvotes: 0, timestamp: new Date() }`.
+     - Save this object into an array in `localStorage`.
+   - On page load:
+     - Retrieve the array of suggestions from `localStorage`.
+     - Dynamically create and display each suggestion as a card inside the `suggestions-container`.
+     - Display the suggestions sorted by the number of upvotes in descending order.
+   - Implement an upvote system:
+     - Each suggestion card must have an upvote button showing the current count.
+     - When a user clicks the upvote button, increment the `upvotes` count for that specific suggestion in `localStorage` and immediately update the display without reloading the page.
