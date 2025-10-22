@@ -9,12 +9,14 @@
 <body>
     <header>
         <div class="container">
-            <h1 class="title">
-                <span class="emoji">💡</span>
-                Student Suggestion Box
-                <span class="emoji">✨</span>
-            </h1>
-            <p class="subtitle">Help us improve VJEC</p>
+            <div class="newspaper-header">
+                <h1 class="title">Dear VJEC...</h1>
+                <div class="header-meta">
+                    <span class="issue">Student Voice</span>
+                    <span class="date" id="current-date"></span>
+                    <span class="edition">Suggestion Edition</span>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -25,7 +27,6 @@
                 <form id="suggestion-form">
                     <div class="form-group">
                         <label for="title">
-                            <span class="label-icon">📝</span>
                             Suggestion Title
                         </label>
                         <input 
@@ -41,7 +42,6 @@
                     
                     <div class="form-group">
                         <label for="description">
-                            <span class="label-icon">💬</span>
                             Suggestion Description
                         </label>
                         <textarea 
@@ -56,8 +56,7 @@
                     </div>
                     
                     <button type="submit" class="submit-btn">
-                        <span class="btn-icon">🚀</span>
-                        Submit Idea
+                        Submit Suggestion
                     </button>
                 </form>
             </div>
@@ -65,18 +64,14 @@
 
         <section class="suggestions-section">
             <div class="section-header">
-                <h2>
-                    <span class="emoji">🌟</span>
-                    Latest Suggestions
-                </h2>
+                <h2>Latest Submissions</h2>
                 <div class="stats" id="stats">
-                    <span class="stat-badge">0 Ideas</span>
+                    <span class="stat-badge">0 Suggestions</span>
                 </div>
             </div>
             <div id="suggestions-container" class="suggestions-container">
                 <div class="empty-state">
-                    <span class="empty-icon">🎯</span>
-                    <p>No suggestions yet. Be the first to share your idea!</p>
+                    <p>No suggestions submitted yet. Share your thoughts to improve VJEC.</p>
                 </div>
             </div>
         </section>

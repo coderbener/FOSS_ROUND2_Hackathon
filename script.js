@@ -13,8 +13,18 @@ const elements = {
 };
 
 function initializeApp() {
+    setCurrentDate();
     loadSuggestions();
     setupEventListeners();
+}
+
+function setCurrentDate() {
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const today = new Date().toLocaleDateString('en-US', options);
+        dateElement.textContent = today;
+    }
 }
 
 function setupEventListeners() {
@@ -69,12 +79,14 @@ function handleFormSubmit(event) {
 function showSuccessAnimation() {
     const btn = elements.form.querySelector('.submit-btn');
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<span class="btn-icon">✅</span>Submitted!';
-    btn.style.background = 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)';
+    btn.innerHTML = 'Submitted!';
+    btn.style.background = '#ffffff';
+    btn.style.color = '#000000';
     
     setTimeout(() => {
         btn.innerHTML = originalText;
         btn.style.background = '';
+        btn.style.color = '';
     }, 2000);
 }
 
@@ -99,15 +111,14 @@ function loadSuggestions() {
 }
 
 function updateStats(count) {
-    elements.stats.innerHTML = `<span class="stat-badge">${count} Idea${count !== 1 ? 's' : ''}</span>`;
+    elements.stats.innerHTML = `<span class="stat-badge">${count} Suggestion${count !== 1 ? 's' : ''}</span>`;
 }
 
 function displaySuggestions(suggestions) {
     if (suggestions.length === 0) {
         elements.suggestionsContainer.innerHTML = `
             <div class="empty-state">
-                <span class="empty-icon">🎯</span>
-                <p>No suggestions yet. Be the first to share your idea!</p>
+                <p>No suggestions submitted yet. Share your thoughts to improve VJEC.</p>
             </div>
         `;
         return;
@@ -157,15 +168,14 @@ function createSuggestionCard(suggestion) {
             <div class="suggestion-header">
                 <h3 class="suggestion-title">${escapeHtml(suggestion.title)}</h3>
                 <button class="upvote-btn" data-id="${suggestion.id}" ${hasUpvoted ? 'disabled' : ''}>
-                    <span>👍</span>
-                    <span>${suggestion.upvotes}</span>
+                    <span>Upvote: ${suggestion.upvotes}</span>
                 </button>
             </div>
             <p class="suggestion-description">${escapeHtml(suggestion.description)}</p>
             <div class="suggestion-footer">
-                <span class="timestamp">📅 ${formattedDate}</span>
+                <span class="timestamp">${formattedDate}</span>
                 <button class="comment-btn" data-id="${suggestion.id}">
-                    💬 Comments (${commentCount})
+                    Comments (${commentCount})
                 </button>
             </div>
             <div class="comments-section hidden" id="comments-${suggestion.id}">
