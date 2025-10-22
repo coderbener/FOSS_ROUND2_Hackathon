@@ -5,27 +5,22 @@
 }
 
 :root {
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    --card-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-    --dark-bg: #1a1a2e;
-    --light-bg: #f8f9fa;
-    --text-dark: #2d3748;
-    --text-light: #718096;
-    --white: #ffffff;
-    --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-    --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.15);
+    --newspaper-bg: #f9f7f1;
+    --paper-white: #fefefe;
+    --ink-black: #1a1a1a;
+    --gray-rule: #4a4a4a;
+    --light-gray: #d0d0d0;
 }
 
 body {
     font-family: 'Georgia', 'Times New Roman', serif;
-    background: #f4f1e8;
-    color: #1a1a1a;
-    line-height: 1.8;
+    background: var(--newspaper-bg);
+    color: var(--ink-black);
+    line-height: 1.5;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
+    font-size: 14px;
 }
 
 .container {
@@ -36,43 +31,63 @@ body {
 
 header {
     text-align: center;
-    padding: 40px 20px 30px;
-    background: #ffffff;
-    border-bottom: 4px double #000000;
-    border-top: 3px solid #000000;
+    padding: 30px 20px 20px;
+    background: var(--paper-white);
+    border-bottom: 3px double var(--ink-black);
+    border-top: 1px solid var(--ink-black);
 }
 
 .newspaper-header {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
-.title {
-    font-size: 4rem;
-    font-weight: 900;
-    color: #000000;
+.newspaper-header::before {
+    content: '★ ★ ★';
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 8px;
     margin-bottom: 15px;
+    color: var(--ink-black);
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--ink-black);
+    margin-bottom: 8px;
     font-family: 'Georgia', 'Times New Roman', serif;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     text-transform: uppercase;
-    border-bottom: 2px solid #000000;
-    padding-bottom: 15px;
+    line-height: 1;
 }
 
 .header-meta {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0;
-    font-size: 0.85rem;
-    font-weight: 600;
+    align-items: center;
+    padding: 12px 0 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    border-top: 1px solid #000000;
-    margin-top: 10px;
+    letter-spacing: 1.5px;
+    border-top: 1px solid var(--ink-black);
+    border-bottom: 1px solid var(--ink-black);
+    margin-top: 8px;
 }
 
 .header-meta span {
-    color: #000000;
+    color: var(--ink-black);
+    flex: 1;
+    text-align: center;
+}
+
+.header-meta .issue {
+    text-align: left;
+}
+
+.header-meta .edition {
+    text-align: right;
 }
 
 main {
@@ -84,26 +99,23 @@ main {
 }
 
 .form-card {
-    background: var(--white);
-    border: 3px solid #000000;
-    padding: 40px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-}
-
-.form-card:hover {
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: var(--paper-white);
+    border: 1px solid var(--ink-black);
+    border-top: 4px solid var(--ink-black);
+    padding: 30px;
+    box-shadow: none;
 }
 
 .form-card h2 {
-    font-size: 2rem;
-    margin-bottom: 30px;
-    color: #000000;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--ink-black);
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    border-bottom: 2px solid #000000;
-    padding-bottom: 10px;
+    letter-spacing: 2px;
+    border-bottom: 3px double var(--ink-black);
+    padding-bottom: 8px;
+    text-align: center;
 }
 
 .form-group {
@@ -114,31 +126,31 @@ main {
 label {
     display: block;
     font-weight: 700;
-    margin-bottom: 10px;
-    color: #000000;
-    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--ink-black);
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+    font-variant: small-caps;
 }
 
 input[type="text"],
 textarea {
     width: 100%;
-    padding: 12px 16px;
-    border: 2px solid #000000;
+    padding: 8px 10px;
+    border: 1px solid var(--ink-black);
     border-radius: 0;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-family: 'Georgia', 'Times New Roman', serif;
-    transition: all 0.3s ease;
-    background: #ffffff;
+    transition: none;
+    background: var(--paper-white);
 }
 
 input[type="text"]:focus,
 textarea:focus {
-    outline: none;
-    border-color: #000000;
-    background: #fffef8;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    outline: 2px solid var(--ink-black);
+    outline-offset: 2px;
+    background: var(--paper-white);
 }
 
 textarea {
@@ -149,34 +161,32 @@ textarea {
 .char-count {
     position: absolute;
     right: 0;
-    bottom: -25px;
-    font-size: 0.85rem;
-    color: var(--text-light);
+    bottom: -20px;
+    font-size: 0.65rem;
+    color: var(--gray-rule);
+    font-style: italic;
 }
 
 .submit-btn {
     width: 100%;
-    padding: 16px 40px;
-    background: #000000;
-    color: #ffffff;
-    border: 3px solid #000000;
+    padding: 12px 40px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border: 2px solid var(--ink-black);
     border-radius: 0;
-    font-size: 1rem;
+    font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     margin-top: 10px;
 }
 
 .submit-btn:hover {
-    background: #ffffff;
-    color: #000000;
-}
-
-.submit-btn:active {
-    transform: translateY(2px);
+    background: var(--paper-white);
+    color: var(--ink-black);
+    outline: 2px solid var(--ink-black);
+    outline-offset: -4px;
 }
 
 .suggestions-section {
@@ -192,13 +202,15 @@ textarea {
 }
 
 .section-header h2 {
-    font-size: 2rem;
-    color: #000000;
+    font-size: 1.6rem;
+    color: var(--ink-black);
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    border-bottom: 3px solid #000000;
-    padding-bottom: 10px;
+    letter-spacing: 3px;
+    border-bottom: 4px double var(--ink-black);
+    border-top: 1px solid var(--ink-black);
+    padding: 8px 0;
+    text-align: center;
 }
 
 .stats {
@@ -207,47 +219,50 @@ textarea {
 }
 
 .stat-badge {
-    background: #000000;
-    color: #ffffff;
-    padding: 8px 20px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    padding: 6px 16px;
     border-radius: 0;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    font-size: 0.7rem;
 }
 
 .suggestions-container {
-    display: grid;
-    gap: 25px;
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid var(--light-gray);
+}
+
+@media (max-width: 900px) {
+    .suggestions-container {
+        column-count: 1;
+    }
 }
 
 .empty-state {
     text-align: center;
-    padding: 80px 20px;
-    background: var(--white);
-    border: 2px solid #000000;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 60px 20px;
+    background: var(--paper-white);
+    border: 1px solid var(--light-gray);
+    column-span: all;
 }
 
 .empty-state p {
-    font-size: 1.1rem;
-    color: #333333;
+    font-size: 1rem;
+    color: var(--gray-rule);
     font-style: italic;
 }
 
 .suggestion-card {
-    background: var(--white);
+    background: var(--paper-white);
     border-radius: 0;
-    padding: 30px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    border: 2px solid #000000;
-    border-left: 6px solid #000000;
-}
-
-.suggestion-card:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    padding: 0 0 20px 0;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--light-gray);
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .suggestion-header {
@@ -259,93 +274,101 @@ textarea {
 }
 
 .suggestion-title {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 900;
-    color: #000000;
+    color: var(--ink-black);
     flex: 1;
-    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-transform: none;
+}
+
+.suggestion-title::first-letter {
+    font-size: 2.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.9;
+    margin-right: 4px;
 }
 
 .upvote-btn {
-    background: #000000;
-    color: #ffffff;
-    border: 2px solid #000000;
-    padding: 8px 16px;
+    background: transparent;
+    color: var(--ink-black);
+    border: 1px solid var(--ink-black);
+    padding: 4px 12px;
     border-radius: 0;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: inline-block;
     white-space: nowrap;
     text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
 }
 
 .upvote-btn:hover:not(:disabled) {
-    background: #ffffff;
-    color: #000000;
-}
-
-.upvote-btn:active:not(:disabled) {
-    transform: scale(0.98);
+    background: var(--ink-black);
+    color: var(--paper-white);
 }
 
 .upvote-btn:disabled {
-    background: #666666;
-    border-color: #666666;
+    background: var(--light-gray);
+    border-color: var(--light-gray);
+    color: var(--gray-rule);
     cursor: not-allowed;
-    opacity: 0.7;
 }
 
 .suggestion-description {
-    color: var(--text-light);
-    line-height: 1.8;
-    margin-bottom: 15px;
-    font-size: 1rem;
+    color: var(--ink-black);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    text-align: justify;
+    hyphens: auto;
 }
 
 .suggestion-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #e2e8f0;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--light-gray);
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
+    font-size: 0.7rem;
 }
 
 .timestamp {
-    color: var(--text-light);
-    font-size: 0.9rem;
+    color: var(--gray-rule);
+    font-size: 0.7rem;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .comment-btn {
     background: transparent;
-    color: #000000;
-    border: 2px solid #000000;
-    padding: 8px 16px;
+    color: var(--ink-black);
+    border: 1px solid var(--ink-black);
+    padding: 4px 12px;
     border-radius: 0;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.85rem;
+    font-size: 0.65rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 .comment-btn:hover {
-    background: #000000;
-    color: #ffffff;
+    background: var(--ink-black);
+    color: var(--paper-white);
 }
 
 .comments-section {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 2px solid #e2e8f0;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--light-gray);
 }
 
 .comments-section.hidden {
@@ -363,38 +386,35 @@ textarea {
 
 .comment-input {
     flex: 1;
-    padding: 10px 14px;
-    border: 2px solid #000000;
+    padding: 6px 10px;
+    border: 1px solid var(--ink-black);
     border-radius: 0;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-family: 'Georgia', 'Times New Roman', serif;
-    transition: all 0.3s ease;
 }
 
 .comment-input:focus {
-    outline: none;
-    border-color: #000000;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    outline: 2px solid var(--ink-black);
+    outline-offset: 2px;
 }
 
 .comment-submit-btn {
-    padding: 10px 24px;
-    background: #000000;
-    color: #ffffff;
-    border: 2px solid #000000;
+    padding: 6px 18px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border: 1px solid var(--ink-black);
     border-radius: 0;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
     white-space: nowrap;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    font-size: 0.7rem;
 }
 
 .comment-submit-btn:hover {
-    background: #ffffff;
-    color: #000000;
+    outline: 2px solid var(--ink-black);
+    outline-offset: -4px;
 }
 
 .comments-list {
@@ -404,12 +424,11 @@ textarea {
 }
 
 .comment-item {
-    background: #f9f9f9;
-    padding: 15px 20px;
+    background: transparent;
+    padding: 10px 0 10px 15px;
     border-radius: 0;
-    border-left: 4px solid #000000;
-    border: 1px solid #cccccc;
-    border-left-width: 4px;
+    border-left: 2px solid var(--ink-black);
+    margin-bottom: 10px;
 }
 
 @keyframes fadeIn {
@@ -422,43 +441,50 @@ textarea {
 }
 
 .comment-text {
-    color: var(--text-dark);
-    margin-bottom: 8px;
+    color: var(--ink-black);
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    line-height: 1.5;
 }
 
 .comment-time {
-    font-size: 0.85rem;
-    color: var(--text-light);
+    font-size: 0.7rem;
+    color: var(--gray-rule);
+    font-style: italic;
 }
 
 footer {
     text-align: center;
-    padding: 30px 20px;
-    background: #000000;
-    color: #ffffff;
-    border-top: 4px double #000000;
-    margin-top: 60px;
-    font-size: 0.9rem;
+    padding: 20px 20px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border-top: 3px double var(--ink-black);
+    margin-top: 40px;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+}
+
+footer::before {
+    content: '◆◆◆';
+    display: block;
+    margin-bottom: 10px;
+    letter-spacing: 8px;
 }
 
 @media (max-width: 768px) {
     .title {
         font-size: 2.5rem;
-    }
-
-    .subtitle {
-        font-size: 1rem;
+        letter-spacing: 2px;
     }
 
     .form-card {
-        padding: 25px;
+        padding: 20px;
     }
 
     .form-card h2,
     .section-header h2 {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
     }
 
     .suggestion-header {
@@ -486,21 +512,18 @@ footer {
 @media (max-width: 480px) {
     .title {
         font-size: 2rem;
+        letter-spacing: 1px;
     }
 
     header {
-        padding: 40px 20px 30px;
+        padding: 20px 15px;
     }
 
     main {
-        padding: 30px 15px;
+        padding: 20px 15px;
     }
 
     .form-card {
-        padding: 20px;
-    }
-
-    .suggestion-card {
-        padding: 20px;
+        padding: 15px;
     }
 }
