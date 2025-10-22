@@ -1,5 +1,6 @@
 const STORAGE_KEY = 'suggestions';
 const UPVOTES_KEY = 'user_upvotes';
+const COMMENTS_KEY = 'user_comments';
 
 const elements = {
     form: document.getElementById('suggestion-form'),
@@ -124,6 +125,7 @@ function createSuggestionCard(suggestion) {
     const formattedDate = formatDate(date);
     const commentCount = suggestion.comments ? suggestion.comments.length : 0;
     const hasUpvoted = checkIfUserUpvoted(suggestion.id);
+    const hasCommented = checkIfUserCommented(suggestion.id);
     
     const commentsHTML = suggestion.comments && suggestion.comments.length > 0
         ? suggestion.comments.map(comment => `
@@ -133,6 +135,22 @@ function createSuggestionCard(suggestion) {
             </div>
         `).join('')
         : '<p style="color: #718096; font-style: italic;">No comments yet. Be the first to comment!</p>';
+    
+    const commentFormHTML = hasCommented 
+        ? '<p style="color: #718096; font-style: italic; padding: 15px; background: #f7fafc; border-radius: 8px;">You have already commented on this suggestion.</p>'
+        : `
+            <div class="comment-input-group">
+                <input 
+                    type="text" 
+                    class="comment-input" 
+                    placeholder="Write a comment..." 
+                    data-suggestion-id="${suggestion.id}"
+                >
+                <button class="comment-submit-btn" data-suggestion-id="${suggestion.id}">
+                    Post
+                </button>
+            </div>
+        `;
     
     return `
         <div class="suggestion-card" data-id="${suggestion.id}">
@@ -152,17 +170,7 @@ function createSuggestionCard(suggestion) {
             </div>
             <div class="comments-section hidden" id="comments-${suggestion.id}">
                 <div class="comment-form">
-                    <div class="comment-input-group">
-                        <input 
-                            type="text" 
-                            class="comment-input" 
-                            placeholder="Write a comment..." 
-                            data-suggestion-id="${suggestion.id}"
-                        >
-                        <button class="comment-submit-btn" data-suggestion-id="${suggestion.id}">
-                            Post
-                        </button>
-                    </div>
+                    ${commentFormHTML}
                 </div>
                 <div class="comments-list">
                     ${commentsHTML}
@@ -246,6 +254,24 @@ function checkIfUserUpvoted(suggestionId) {
     return upvotes.includes(suggestionId);
 }
 
+function getUserComments() {
+    const data = localStorage.getItem(COMMENTS_KEY);
+    return data ? JSON.parse(data) : [];
+}
+
+function saveUserComment(suggestionId) {
+    const comments = getUserComments();
+    if (!comments.includes(suggestionId)) {
+        comments.push(suggestionId);
+        localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments));
+    }
+}
+
+function checkIfUserCommented(suggestionId) {
+    const comments = getUserComments();
+    return comments.includes(suggestionId);
+}
+
 function handleUpvote(event) {
     const suggestionId = parseInt(event.currentTarget.dataset.id);
     
@@ -282,6 +308,12 @@ function toggleComments(event) {
 
 function handleCommentSubmit(event) {
     const suggestionId = parseInt(event.currentTarget.dataset.suggestionId);
+    
+    if (checkIfUserCommented(suggestionId)) {
+        alert('You have already commented on this suggestion!');
+        return;
+    }
+    
     const input = document.querySelector(`.comment-input[data-suggestion-id="${suggestionId}"]`);
     const commentText = input.value.trim();
     
@@ -306,6 +338,7 @@ function handleCommentSubmit(event) {
         
         suggestion.comments.push(comment);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(suggestions));
+        saveUserComment(suggestionId);
         
         input.value = '';
         
