@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'suggestions';
+const UPVOTES_KEY = 'user_upvotes';
 
 const elements = {
     form: document.getElementById('suggestion-form'),
@@ -122,6 +123,7 @@ function createSuggestionCard(suggestion) {
     const date = new Date(suggestion.timestamp);
     const formattedDate = formatDate(date);
     const commentCount = suggestion.comments ? suggestion.comments.length : 0;
+    const hasUpvoted = checkIfUserUpvoted(suggestion.id);
     
     const commentsHTML = suggestion.comments && suggestion.comments.length > 0
         ? suggestion.comments.map(comment => `
@@ -136,7 +138,7 @@ function createSuggestionCard(suggestion) {
         <div class="suggestion-card" data-id="${suggestion.id}">
             <div class="suggestion-header">
                 <h3 class="suggestion-title">${escapeHtml(suggestion.title)}</h3>
-                <button class="upvote-btn" data-id="${suggestion.id}">
+                <button class="upvote-btn" data-id="${suggestion.id}" ${hasUpvoted ? 'disabled' : ''}>
                     <span>👍</span>
                     <span>${suggestion.upvotes}</span>
                 </button>
@@ -226,21 +228,39 @@ function attachEventListeners() {
     });
 }
 
+function getUserUpvotes() {
+    const data = localStorage.getItem(UPVOTES_KEY);
+    return data ? JSON.parse(data) : [];
+}
+
+function saveUserUpvote(suggestionId) {
+    const upvotes = getUserUpvotes();
+    if (!upvotes.includes(suggestionId)) {
+        upvotes.push(suggestionId);
+        localStorage.setItem(UPVOTES_KEY, JSON.stringify(upvotes));
+    }
+}
+
+function checkIfUserUpvoted(suggestionId) {
+    const upvotes = getUserUpvotes();
+    return upvotes.includes(suggestionId);
+}
+
 function handleUpvote(event) {
     const suggestionId = parseInt(event.currentTarget.dataset.id);
-    const suggestions = getSuggestions();
     
+    if (checkIfUserUpvoted(suggestionId)) {
+        alert('You have already upvoted this suggestion!');
+        return;
+    }
+    
+    const suggestions = getSuggestions();
     const suggestion = suggestions.find(s => s.id === suggestionId);
+    
     if (suggestion) {
         suggestion.upvotes += 1;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(suggestions));
-        
-        const btn = event.currentTarget;
-        btn.style.animation = 'none';
-        setTimeout(() => {
-            btn.style.animation = '';
-        }, 10);
-        
+        saveUserUpvote(suggestionId);
         loadSuggestions();
     }
 }
